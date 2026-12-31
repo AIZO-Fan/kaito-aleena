@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Dari Kaito buat Aleena</title>
+  <link rel="icon" type="image/x-icon" href="https://malasid.github.io/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- Background Wallpapers -->
+    <div class="bg-layer">
+      <img class="bg-img active" src="image/wall.jpg" alt="" />
+      <img class="bg-img" src="image/wall2.jpg" alt="" />
+      <img class="bg-img" src="image/wall3.jpg" alt="" />
+      <img class="bg-img" src="image/wall4.jpg" alt="" />
+      <img class="bg-img" src="image/wall5.jpg" alt="" />
+    </div>
+    <div class="bg-overlay"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Opening Envelope Gate -->
+    <div id="gateOverlay" class="gate-overlay">
+      <div class="gate-card">
+        <div class="gate-seal"><i class="fas fa-heart"></i></div>
+        <div class="gate-to">Untuk Aleena</div>
+        <h1 class="gate-title">Hai kamu!</h1>
+        <p class="gate-sub">Ada sesuatu yang ingin aku sampaikan. Nyalakan suaramu &amp; buka suratnya ya..</p>
+        <div class="btn-row">
+          <button id="openGateBtn" class="btn-main" type="button">
+            <span>Buka Surat</span>
+            <i class="fas fa-envelope-open"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Story HUD -->
+    <header class="top-hud">
+      <div class="story-progress" aria-hidden="true">
+        <div class="story-seg active"></div>
+        <div class="story-seg"></div>
+        <div class="story-seg"></div>
+        <div class="story-seg"></div>
+        <div class="story-seg"></div>
+      </div>
+      <div class="hud-row">
+        <span class="brand-tag">Kaito &amp; Aleena</span>
+        <div class="music-pill">
+          <button id="musicToggleBtn" class="music-btn" type="button" aria-label="Putar atau Jeda">
+            <i id="musicIcon" class="fas fa-play"></i>
+          </button>
+          <span id="musicLabel" class="music-label">Virgoun</span>
+          <button id="musicNextBtn" class="music-skip" type="button" aria-label="Ganti Lagu">
+            <i class="fas fa-forward-step"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Story Slides -->
+    <main class="slides-container">
+
+      <!-- Slide 1: Kaito -->
+      <section class="slide active">
+        <div class="hero-spot">
+          <div class="spotlight-glow"></div>
+          <img class="hero-img" src="foto aku.png" alt="Kaito" />
+        </div>
+        <div class="bottom-sheet">
+          <h1 class="sheet-title">Hai cantiknya <em>aku!</em></h1>
+          <p class="sheet-text">Aku mau ngomong nih.. geser atau tekan lanjut ya</p>
+          <div class="btn-row">
+            <button class="btn-main" type="button" onclick="nextSlide()">
+              <span>Lanjut</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Aleena -->
+      <section class="slide">
+        <div class="hero-spot">
+          <div class="spotlight-glow"></div>
+          <img class="hero-img" src="foto kamu.png" alt="Aleena" />
+        </div>
+        <div class="bottom-sheet">
+          <h2 class="sheet-title">Aku tu <em>sayang banget</em> sama kamu..</h2>
+          <p class="sheet-text">Jadi aku mau ngomong hal ini ke <b>kamu</b></p>
+          <div class="btn-row">
+            <button class="btn-back" type="button" onclick="prevSlide()">Kembali</button>
+            <button class="btn-main" type="button" onclick="nextSlide()">
+              <span>Baca Surat</span>
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Surat (Multi-Page) -->
+      <section class="slide letter-slide">
+        <div class="letter-sheet">
+          <div class="letter-top">
+            <span class="letter-to">Untuk Aleena</span>
+            <span class="letter-date">01 • 01 • 2027</span>
+          </div>
+          <div class="letter-scroll">
+            <div class="letter-page active">
+              <p class="bday">Selamat Tahun Baru, sayang !!!</p>
+              <p>Di malam pergantian tahun yang spesial ini, aku pengen berhenti sebentar dari semua keramaian dan
+                ngomong jujur sama kamu tentang semua yang selama ini aku rasain.</p>
+              <p>Awalnya kita memang ga sengaja deket, bahkan kita berdua juga ga pernah nyangka kalo akhirnya kita bisa
+                sedeket dan senyaman ini.</p>
+            </div>
+            <div class="letter-page">
+              <p>Dari obrolan-obrolan kecil yang awalnya biasa aja, lama-lama aku sadar kalo hari-hari aku selalu
+                nungguin kabar dari kamu. Setiap ketawa bareng kamu, rasanya capek aku langsung hilang gitu aja.</p>
+              <p>Semakin lama aku kenal kamu, aku makin sadar kalo selama ini ada bagian yang kosong di hati aku, dan
+                perlahan semuanya terisi penuh sama kehadiran kamu.</p>
+            </div>
+            <div class="letter-page">
+              <p>Makasih banyak ya udah hadir di hidup aku, udah mau sabar sama aku, dan udah bikin tahun ini berakhir
+                dengan begitu indah buat aku.</p>
+              <p>Di tahun baru 2027 ini, aku punya satu harapan kecil aku ga mau cuma jadi seseorang yang deket sama
+                kamu, aku pengen kita jalanin hari-hari ke depan bareng sebagai pasangan.</p>
+            </div>
+          </div>
+          <div class="letter-bottom">
+            <div>
+              <span class="letter-sign">— Kaito</span>
+              <span id="letterPager" class="letter-pager" style="margin-left:8px;">1 / 3</span>
+            </div>
+            <div class="btn-row" style="width:auto;">
+              <button id="letterPrevBtn" class="btn-back" type="button">Kembali</button>
+              <button id="letterNextBtn" class="btn-main" type="button">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Pertanyaan -->
+      <section class="slide">
+        <div class="hero-spot">
+          <div class="spotlight-glow"></div>
+          <img class="hero-img" src="foto berdua.png" alt="Kaito dan Aleena" />
+        </div>
+        <div class="bottom-sheet">
+          <h2 class="sheet-title">Jadi intinya...<br>Kamu Mau Gak Jadi <em>Pacar Aku?</em></h2>
+          <p class="sheet-text">Bunga ini buat kamu.</p>
+          <div class="btn-row">
+            <button id="By" class="btn-main" type="button" onclick="fungsimau()">Mau ❤️</button>
+            <button id="Bn" class="btn-alt" type="button" onclick="fungsigamau()">Gamau besok aja</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Penutup -->
+      <section class="slide">
+        <div class="hero-spot">
+          <div class="spotlight-glow"></div>
+          <img id="stikerakhir" class="hero-img" src="kita kiss.png" alt="Kaito dan Aleena" />
+        </div>
+        <div class="bottom-sheet">
+          <h1 id="judulakhir" class="sheet-title"></h1>
+          <p id="kalimatakhir" class="sheet-text" style="margin-bottom:4px;"></p>
+          <div id="palingakhir" class="love-script"></div>
+          <div class="btn-row">
+            <button class="btn-back" type="button" onclick="ulangiCerita()">Baca Lagi</button>
+            <button id="pelukBtn" class="btn-main" type="button" onclick="kirimPeluk()">
+              <span>Peluk Kaito ❤️</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
